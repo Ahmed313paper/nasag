@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.nasag_iota.twa",
+        "sha256_cert_fingerprints": ["F9:2F:1B:66:87:43:0F:EC:60:05:E0:AE:F5:B1:54:37:40:35:4A:BD:C3:0D:BD:6C:7D:77:81:37:22:CB:5B:DD"]
+      }
+    }]

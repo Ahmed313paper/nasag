@@ -13,7 +13,7 @@ interface DownloadModalProps {
   onClose: () => void;
 }
 
-const GITHUB_RELEASES_URL = 'https://github.com/Ahmed313paper/mivra-releases/releases';
+const GITHUB_RELEASES_URL = 'https://github.com/Ahmed313paper/project/releases/download/v1.2.0.0/nasag.apk';
 
 export const DownloadModal: React.FC<DownloadModalProps> = ({
   os,
