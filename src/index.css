@@ -444,7 +444,207 @@ input[type="search"]::-webkit-search-results-decoration {
   .mio-sprite-breathe,
   .mio-sprite-bounce,
   .mio-sprite-sleepy,
-  .mio-halo-expand {
+  .mio-halo-expand,
+  .nasaq-splash-root,
+  .nasaq-splash-axis,
+  .nasaq-splash-guides,
+  .nasaq-splash-frame,
+  .nasaq-splash-upper-sand,
+  .nasaq-splash-grain-1,
+  .nasaq-splash-grain-2,
+  .nasaq-splash-grain-3,
+  .nasaq-splash-lower-sand,
+  .nasaq-splash-pixel {
     animation: none !important;
   }
+}
+
+/* ==================== NASAQ 1.5s TIME-ARCHITECTURE SPLASH ==================== */
+@keyframes nasaq-splash-root-exit {
+  0%, 93.3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes nasaq-splash-axis-sweep {
+  0% {
+    stroke-dashoffset: 800;
+    opacity: 0.2;
+  }
+  23.3% {
+    stroke-dashoffset: 0;
+    opacity: 0.24;
+  }
+  76.7% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+  93.3%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes nasaq-splash-guides-sweep {
+  0% {
+    stroke-dashoffset: 560;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.2;
+  }
+  23.3% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+  76.7% {
+    stroke-dashoffset: 0;
+    opacity: 0.16;
+  }
+  93.3%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes nasaq-splash-frame-snap {
+  0%, 23.3% {
+    opacity: 0;
+    transform: translate(18px, -18px) scale(0.92);
+  }
+  53.3%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes nasaq-splash-upper-sand {
+  0%, 53.3% {
+    opacity: 0;
+    transform: translate(6px, -6px) scale(0.88);
+  }
+  64%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes nasaq-splash-grain-1 {
+  0%, 56% {
+    opacity: 0;
+    transform: translate(0px, -18px);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(0px, -4px);
+  }
+  76.7%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes nasaq-splash-grain-2 {
+  0%, 59% {
+    opacity: 0;
+    transform: translate(0px, -22px);
+  }
+  67% {
+    opacity: 1;
+    transform: translate(0px, -6px);
+  }
+  76.7%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes nasaq-splash-grain-3 {
+  0%, 62% {
+    opacity: 0;
+    transform: translate(0px, -24px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0px, -6px);
+  }
+  76.7%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes nasaq-splash-lower-sand {
+  0%, 60% {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.45);
+  }
+  76.7%, 100% {
+    opacity: 1;
+    transform: translateY(0px) scaleY(1);
+  }
+}
+
+@keyframes nasaq-splash-pixel-detach {
+  0%, 76.7% {
+    opacity: 0;
+    transform: translate(26px, -26px) scale(0.5);
+  }
+  93.3%, 100% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.nasaq-splash-root {
+  animation: nasaq-splash-root-exit 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-axis {
+  stroke-dasharray: 800;
+  animation: nasaq-splash-axis-sweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-guides {
+  stroke-dasharray: 560;
+  animation: nasaq-splash-guides-sweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-frame {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: nasaq-splash-frame-snap 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-upper-sand {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: nasaq-splash-upper-sand 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-grain-1 {
+  animation: nasaq-splash-grain-1 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.nasaq-splash-grain-2 {
+  animation: nasaq-splash-grain-2 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.nasaq-splash-grain-3 {
+  animation: nasaq-splash-grain-3 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-lower-sand {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: nasaq-splash-lower-sand 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nasaq-splash-pixel {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: nasaq-splash-pixel-detach 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

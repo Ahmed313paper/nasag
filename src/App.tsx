@@ -78,6 +78,7 @@ import { DeadlineSlicerModal } from './components/DeadlineSlicerModal';
 import { ZenClockOverlay } from './components/ZenClockOverlay';
 import { DownloadModal } from './components/DownloadModal';
 import { QrShareModal } from './components/QrShareModal';
+import { SplashScreen } from './components/SplashScreen';
 
 const TAB_ORDER: TabId[] = ['today', 'focus', 'schedule', 'stats', 'settings'];
 
@@ -1311,9 +1312,15 @@ function NasaqShell() {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   return (
     <ErrorBoundary>
       <NasaqShell />
+      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
     </ErrorBoundary>
   );
 }
