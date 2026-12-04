@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#EC4899" />
+  <g transform="translate(268 244) rotate(42)">
+    <!-- Outer hourglass bars & frame -->
+    <rect x="-112" y="-138" width="224" height="22" rx="3" fill="#FFFFFF" />
+    <rect x="-112" y="116" width="224" height="22" rx="3" fill="#FFFFFF" />
+    <path d="M-92 -116 L-92 -48 L-34 0 L-92 48 L-92 116 L-72 116 L-72 56 L-12 6 L-12 -6 L-72 -56 L-72 -116 Z" fill="#FFFFFF" />
+    <path d="M92 -116 L92 -48 L34 0 L92 48 L92 116 L72 116 L72 56 L12 6 L12 -6 L72 -56 L72 -116 Z" fill="#FFFFFF" />
+    <!-- Top pixelated sand -->
+    <rect x="-46" y="-92" width="16" height="16" fill="#FFFFFF" />
+    <rect x="-24" y="-92" width="16" height="16" fill="#FFFFFF" />
+    <rect x="-32" y="-72" width="32" height="20" fill="#FFFFFF" />
+    <rect x="6" y="-88" width="20" height="20" fill="#FFFFFF" />
+    <rect x="-16" y="-48" width="32" height="20" fill="#FFFFFF" />
+    <!-- Falling pixel sand -->
+    <rect x="-6" y="-16" width="12" height="12" fill="#FFFFFF" />
+    <rect x="-6" y="4" width="12" height="12" fill="#FFFFFF" />
+    <rect x="-14" y="24" width="12" height="12" fill="#FFFFFF" />
+    <!-- Bottom accumulated pixel sand -->
+    <rect x="-48" y="88" width="96" height="20" fill="#FFFFFF" />
+    <rect x="-34" y="68" width="68" height="20" fill="#FFFFFF" />
+    <rect x="-18" y="52" width="36" height="16" fill="#FFFFFF" />
+  </g>
+  <!-- Bottom-left dissolving pixel squares -->
+  <rect x="76" y="328" width="30" height="30" fill="#FFFFFF" />
+  <rect x="132" y="348" width="26" height="26" fill="#FFFFFF" />
+  <rect x="176" y="388" width="24" height="24" fill="#FFFFFF" />
+  <rect x="126" y="398" width="20" height="20" fill="#FFFFFF" />
+  <rect x="88" y="418" width="15" height="15" fill="#FFFFFF" />
+</svg>

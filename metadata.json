@@ -1,0 +1,6 @@
+{
+  "name": "نَسَق — Nasaq",
+  "description": "منظومة نَسَق لإدارة الوقت والتركيز — MIVRA Focus & Time-Blocking Suite",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
