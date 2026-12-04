@@ -60,6 +60,7 @@ import {
 } from './utils/db';
 import { AppBridgeProvider } from './context/AppBridgeContext';
 import { nasaqAudioEngine } from './utils/audioEngine';
+import { mioSounds } from './utils/mioSounds';
 import { t } from './utils/i18n';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { useBackGuard } from './hooks/useBackGuard';
@@ -107,6 +108,7 @@ function NasaqShell() {
 
   // Mio interactive transient states
   const [justCompletedTitle, setJustCompletedTitle] = useState<string | null>(null);
+  const [mioCelebrateTick, setMioCelebrateTick] = useState(0);
   const [dismissedSleepPrompt, setDismissedSleepPrompt] = useState(false);
   const [ignoredOverdueIds, setIgnoredOverdueIds] = useState<string[]>([]);
 
@@ -171,6 +173,9 @@ function NasaqShell() {
       setActivityHistory(data.activityHistory);
       setBridgeEvents(data.bridgeEvents);
       setSettings(data.settings);
+      if (typeof data.settings.mioMuted === 'boolean') {
+        mioSounds.setMuted(data.settings.mioMuted);
+      }
       setHasSeenWelcome(data.hasSeenWelcome);
       setHydrated(true);
     });
@@ -444,16 +449,21 @@ function NasaqShell() {
   const handleToggleHabit = useCallback(
     (habitId: string) => {
       const todayKey = getDateKey();
+      const target = habits.find((h) => h.id === habitId);
       const next = habits.map((h) =>
         h.id === habitId ? toggleHabitStreak(h, todayKey) : h
       );
       updateHabits(next);
+      if (target && !target.completedToday) {
+        setMioCelebrateTick((n) => n + 1);
+      }
     },
     [habits, updateHabits]
   );
 
   const handleToggleBlockComplete = useCallback(
     (blockId: string) => {
+      mioSounds.unlock();
       const target = blocks.find((b) => b.id === blockId);
       const next = blocks.map((b) =>
         b.id === blockId ? { ...b, completed: !b.completed } : b
@@ -523,6 +533,7 @@ function NasaqShell() {
   );
 
   const handleCompleteFocusSession = useCallback(() => {
+    mioSounds.unlock();
     setFocusRunning(false);
     const mins = isOpenWatch
       ? Math.max(1, Math.round(focusSecondsValue / 60))
@@ -972,6 +983,8 @@ function NasaqShell() {
             accentColor={accentColor}
             currentHourFloat={currentHourFloat}
             mioState={mioState}
+            celebrateTick={mioCelebrateTick}
+            onToggleMioMute={(muted) => updateSettings({ mioMuted: muted })}
             onMioAction={handleMioAction}
             onToggleHabit={handleToggleHabit}
             onOpenAddHabit={() => setAddModalMode('habit')}
@@ -985,7 +998,10 @@ function NasaqShell() {
             rescueActive={rescueActive}
             rescueDelayText={rescueDelayText}
             rescueResult={rescueResult}
-            onOpenRescue={() => setRescueActive(true)}
+            onOpenRescue={() => {
+              mioSounds.unlock();
+              setRescueActive(true);
+            }}
             onChangeRescueDelay={setRescueDelayText}
             onCommitRescue={handleCommitRescue}
             onCancelRescue={handleCancelRescue}
@@ -1007,6 +1023,7 @@ function NasaqShell() {
             settings={settings}
             accentColor={accentColor}
             mioState={mioState}
+            onToggleMioMute={(muted) => updateSettings({ mioMuted: muted })}
             onMioAction={handleMioAction}
             onSelectPreset={handleSelectPreset}
             onSetCustomMinutes={(mins) => {

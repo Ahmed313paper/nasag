@@ -97,6 +97,8 @@ export interface MivraSyncEvent {
 
 export type MioTone = 'calm' | 'strict' | 'playful';
 
+export type MioMood = 'idle' | 'happy' | 'focus' | 'alert' | 'sleepy';
+
 export type AccentTheme = 'pink' | 'rose' | 'fuchsia';
 
 export type LanguageCode = 'ar' | 'en';
@@ -112,6 +114,7 @@ export interface AppSettings {
   timeFormat: TimeFormat;
   mioVisible: boolean;
   mioTone: MioTone;
+  mioMuted?: boolean;
   sleepHour: number;
 }
 

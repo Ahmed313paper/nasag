@@ -23,7 +23,7 @@ import type {
 } from '../types/nasaq';
 import { formatTimerMMSS, isAudioMixActive } from '../utils/logic';
 import { t } from '../utils/i18n';
-import { MioCompanion } from './MioCompanion';
+import { MioStageCapsule } from './mio/MioStageCapsule';
 
 interface FocusViewProps {
   activeBlock: TimeBlock | null;
@@ -39,6 +39,7 @@ interface FocusViewProps {
   settings: AppSettings;
   accentColor: string;
   mioState: MioBehavioralState;
+  onToggleMioMute?: (muted: boolean) => void;
   onMioAction: (chipId: string, targetBlockId?: string) => void;
   onSelectPreset: (preset: FocusPresetId) => void;
   onSetCustomMinutes: (minutes: number) => void;
@@ -67,6 +68,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
   settings,
   accentColor,
   mioState,
+  onToggleMioMute,
   onMioAction,
   onSelectPreset,
   onSetCustomMinutes,
@@ -124,12 +126,16 @@ export const FocusView: React.FC<FocusViewProps> = ({
   return (
     <div className="h-full w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-3.5 overflow-y-auto flex flex-col gap-4">
       {settings.mioVisible && (
-        <MioCompanion
+        <MioStageCapsule
           state={mioState}
           lang={lang}
           theme={settings.theme}
           tone={settings.mioTone}
           accentColor={accentColor}
+          mioMuted={settings.mioMuted}
+          isFocusRunning={isRunning}
+          focusPhase={phase}
+          onToggleMute={onToggleMioMute}
           onChipAction={onMioAction}
           compact
         />

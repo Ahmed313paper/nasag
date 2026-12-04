@@ -107,8 +107,344 @@ input[type="search"]::-webkit-search-results-decoration {
   animation: nasaq-marker-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+/* Articulated Mio (مِيو) 60fps SVG Puppet Keyframes */
+@keyframes mio-breathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.015);
+  }
+}
+
+@keyframes mio-head-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1.2deg);
+  }
+}
+
+@keyframes mio-head-tilt {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-6deg) scale(1.03);
+  }
+  65% {
+    transform: translateY(-2px) rotate(4deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes mio-ahoge-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes mio-ahoge-spring {
+  0% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  25% {
+    transform: rotate(-16deg) scaleY(1.12);
+  }
+  55% {
+    transform: rotate(12deg) scaleY(0.95);
+  }
+  80% {
+    transform: rotate(-6deg) scaleY(1.04);
+  }
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+}
+
+@keyframes mio-arm-idle-left {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes mio-arm-idle-right {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes mio-arm-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-28deg) translateY(-4px);
+  }
+  45% {
+    transform: rotate(-14deg) translateY(-3px);
+  }
+  70% {
+    transform: rotate(-30deg) translateY(-4px);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mio-arm-cheer-left {
+  0%, 100% {
+    transform: rotate(22deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(32deg) translateY(-8px);
+  }
+}
+
+@keyframes mio-arm-cheer-right {
+  0%, 100% {
+    transform: rotate(-24deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(-34deg) translateY(-8px);
+  }
+}
+
+@keyframes mio-mouth-talk {
+  0%, 100% {
+    transform: scaleY(0.45) scaleX(0.9);
+  }
+  25% {
+    transform: scaleY(1.15) scaleX(1.05);
+  }
+  50% {
+    transform: scaleY(0.6) scaleX(0.95);
+  }
+  75% {
+    transform: scaleY(1.25) scaleX(1.08);
+  }
+}
+
+@keyframes mio-float-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.8);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, -18px) scale(1.15);
+  }
+}
+
+@keyframes mio-alert-pop {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-4px) scale(1.15);
+  }
+}
+
+@keyframes mio-particle-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 6px) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--tx, 0px), -4px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tx, 0px) * 1.6), -26px) scale(0.75);
+  }
+}
+
+.mio-body-breathe {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: mio-breathe 3.4s ease-in-out infinite;
+}
+
+.mio-head-idle {
+  transform-box: fill-box;
+  transform-origin: center 80%;
+  animation: mio-head-bob 3.4s ease-in-out infinite;
+}
+
+.mio-head-tilt {
+  transform-box: fill-box;
+  transform-origin: center 80%;
+  animation: mio-head-tilt 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mio-ahoge-idle {
+  transform-box: fill-box;
+  transform-origin: 40% 95%;
+  animation: mio-ahoge-sway 2.8s ease-in-out infinite;
+}
+
+.mio-ahoge-spring {
+  transform-box: fill-box;
+  transform-origin: 40% 95%;
+  animation: mio-ahoge-spring 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mio-arm-left-idle {
+  transform-box: fill-box;
+  transform-origin: 85% 20%;
+  animation: mio-arm-idle-left 3.4s ease-in-out infinite;
+}
+
+.mio-arm-right-idle {
+  transform-box: fill-box;
+  transform-origin: 15% 20%;
+  animation: mio-arm-idle-right 3.4s ease-in-out infinite;
+}
+
+.mio-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 15% 20%;
+  animation: mio-arm-wave 0.85s ease-in-out;
+}
+
+.mio-arm-cheer-left {
+  transform-box: fill-box;
+  transform-origin: 85% 25%;
+  animation: mio-arm-cheer-left 0.75s ease-in-out infinite;
+}
+
+.mio-arm-cheer-right {
+  transform-box: fill-box;
+  transform-origin: 15% 25%;
+  animation: mio-arm-cheer-right 0.75s ease-in-out infinite;
+}
+
+.mio-mouth-talking {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: mio-mouth-talk 0.28s ease-in-out infinite;
+}
+
+.mio-zzz-1 {
+  animation: mio-float-zzz 2.4s ease-out infinite;
+}
+.mio-zzz-2 {
+  animation: mio-float-zzz 2.4s ease-out 0.9s infinite;
+}
+
+.mio-alert-pop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: mio-alert-pop 1s ease-in-out infinite;
+}
+
+.mio-particle {
+  animation: mio-particle-burst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hybrid Sprite Rig Keyframes for Transparent Chibi Mio */
+@keyframes mio-sprite-breathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.015);
+  }
+}
+
+@keyframes mio-sprite-bounce {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  28% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+  65% {
+    transform: translateY(-3px) rotate(2.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes mio-sprite-sleepy {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg) scaleY(1);
+  }
+  50% {
+    transform: translateY(1.5px) rotate(1.5deg) scaleY(0.99);
+  }
+}
+
+@keyframes mio-halo-expand {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mio-sprite-breathe {
+  transform-origin: bottom center;
+  animation: mio-sprite-breathe 3.6s ease-in-out infinite;
+}
+
+.mio-sprite-bounce {
+  transform-origin: bottom center;
+  animation: mio-sprite-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mio-sprite-sleepy {
+  transform-origin: bottom center;
+  animation: mio-sprite-sleepy 4.2s ease-in-out infinite;
+}
+
+.mio-halo-expand {
+  transform-origin: center center;
+  animation: mio-halo-expand 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nasaq-live-dot {
-    animation: none;
+  .nasaq-live-dot,
+  .mio-body-breathe,
+  .mio-head-idle,
+  .mio-head-tilt,
+  .mio-ahoge-idle,
+  .mio-ahoge-spring,
+  .mio-arm-left-idle,
+  .mio-arm-right-idle,
+  .mio-arm-wave,
+  .mio-arm-cheer-left,
+  .mio-arm-cheer-right,
+  .mio-mouth-talking,
+  .mio-zzz-1,
+  .mio-zzz-2,
+  .mio-alert-pop,
+  .mio-particle,
+  .mio-sprite-breathe,
+  .mio-sprite-bounce,
+  .mio-sprite-sleepy,
+  .mio-halo-expand {
+    animation: none !important;
   }
 }

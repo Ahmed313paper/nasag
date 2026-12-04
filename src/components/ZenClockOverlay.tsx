@@ -3,6 +3,7 @@ import { Headphones, Minimize2, Pause, Play } from 'lucide-react';
 import type { FocusPhase, LanguageCode, TimeFormat } from '../types/nasaq';
 import { formatTimerMMSS } from '../utils/logic';
 import { t } from '../utils/i18n';
+import { MioLivePuppet } from './mio/MioLivePuppet';
 
 interface ZenClockOverlayProps {
   lang: LanguageCode;
@@ -18,8 +19,6 @@ interface ZenClockOverlayProps {
   onToggleRun: () => void;
   onExit: () => void;
 }
-
-const MIO_IMAGE_SRC = '/assets/aistudio/1796421048174.jpg_a858964a.jpeg';
 
 export const ZenClockOverlay: React.FC<ZenClockOverlayProps> = ({
   lang,
@@ -153,19 +152,17 @@ export const ZenClockOverlay: React.FC<ZenClockOverlayProps> = ({
             />
           </svg>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-            <div className="relative">
-              <img
-                src={MIO_IMAGE_SRC}
-                alt={copy.mio.name}
-                referrerPolicy="no-referrer"
-                className={`w-20 h-20 rounded-2xl object-cover object-top border border-white/10 transition-opacity ${
-                  phase === 'break' ? 'opacity-80' : 'opacity-100'
-                }`}
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+            <div className="relative flex items-center justify-center">
+              <MioLivePuppet
+                mood={phase === 'break' ? 'sleepy' : 'focus'}
+                headphonesOn={audioPlaying || phase === 'focus'}
+                accentColor={ringColor}
+                sizeClass="w-[114px] h-[114px] sm:w-[128px] sm:h-[128px]"
               />
               {audioPlaying && (
                 <span
-                  className="absolute -top-1.5 -end-1.5 w-6 h-6 rounded-full flex items-center justify-center text-white border border-[#050507]"
+                  className="absolute top-0 -end-1 w-6 h-6 rounded-full flex items-center justify-center text-white border border-[#050507]"
                   style={{ backgroundColor: accentColor }}
                 >
                   <Headphones className="w-3 h-3" />

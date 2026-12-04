@@ -372,3 +372,111 @@ test('V1.2 JSON backup preserves activityHistory and bridgeEvents', () => {
   assert.equal(parsed.bridgeEvents?.length, 1);
 });
 
+import { deriveMioMood, getMioMoodLabel, getNextMioTapReaction, MIO_TAP_REACTIONS } from './mioMood';
+import { mioSounds, playMioAlert, playMioCelebrate, playMioSpeak, playMioTap } from './mioSounds';
+
+test('deriveMioMood maps triggers, tap reactions, headphones, and focus state accurately', () => {
+  const baseState = computeMioState({
+    blocks: [],
+    currentHourFloat: 12,
+    sleepHour: 22.5,
+    hasSeenWelcome: true,
+    justCompletedBlockTitle: null,
+    dismissedSleepPrompt: false,
+    ignoredOverdueIds: [],
+  });
+
+  assert.equal(deriveMioMood(baseState), 'idle');
+  assert.equal(deriveMioMood(baseState, { isTapReacting: true }), 'happy');
+  assert.equal(deriveMioMood(baseState, { isFocusRunning: true, focusPhase: 'focus' }), 'focus');
+  assert.equal(deriveMioMood({ ...baseState, headphonesOn: true }), 'focus');
+  assert.equal(deriveMioMood({ ...baseState, trigger: 'overdue' }), 'alert');
+  assert.equal(deriveMioMood({ ...baseState, trigger: 'rescue' }), 'alert');
+  assert.equal(deriveMioMood({ ...baseState, trigger: 'sleep' }), 'sleepy');
+  assert.equal(
+    deriveMioMood({ ...baseState, trigger: 'sleep' }, { isFocusRunning: true, focusPhase: 'focus' }),
+    'focus'
+  );
+  assert.equal(deriveMioMood({ ...baseState, trigger: 'completed' }), 'happy');
+
+  assert.equal(getMioMoodLabel('happy', 'ar'), 'متحمسة');
+  assert.equal(getMioMoodLabel('focus', 'en'), 'Focus');
+});
+
+test('getNextMioTapReaction cycles cleanly through all encouraging bilingual lines', () => {
+  assert.ok(MIO_TAP_REACTIONS.length >= 6);
+  const firstAr = getNextMioTapReaction(0, 'ar');
+  const secondAr = getNextMioTapReaction(1, 'ar');
+  const wrappedAr = getNextMioTapReaction(MIO_TAP_REACTIONS.length, 'ar');
+  assert.notEqual(firstAr, secondAr);
+  assert.equal(wrappedAr, firstAr);
+  assert.ok(getNextMioTapReaction(0, 'en').length > 10);
+});
+
+test('mioSounds toggles mute safely and executes sound methods without throwing in headless Node', () => {
+  mioSounds.setMuted(true);
+  assert.equal(mioSounds.isMuted(), true);
+  playMioTap();
+  playMioCelebrate();
+  playMioSpeak();
+  playMioAlert();
+  mioSounds.setMuted(false);
+  assert.equal(mioSounds.isMuted(), false);
+  playMioTap();
+});
+
+import { keyOutDarkBackgroundAndStrayIslands } from './useTransparentMioSprite';
+
+test('keyOutDarkBackgroundAndStrayIslands removes outer dark backdrop & stray doodles while preserving Mio silhouette', () => {
+  const w = 40;
+  const h = 40;
+  const data = new Uint8ClampedArray(w * h * 4);
+  // Fill entire image with dark background #111317
+  for (let i = 0; i < w * h; i++) {
+    data[i * 4] = 17;
+    data[i * 4 + 1] = 19;
+    data[i * 4 + 2] = 23;
+    data[i * 4 + 3] = 255;
+  }
+  // Paint large main Chibi silhouette block in center (10..30 x 10..30) with pink hair + dark hoodie core
+  for (let y = 10; y < 30; y++) {
+    for (let x = 10; x < 30; x++) {
+      const idx = (y * w + x) * 4;
+      const isHoodieInterior = x >= 15 && x <= 24 && y >= 18 && y <= 26;
+      if (isHoodieInterior) {
+        // Internal dark hoodie pixel should NOT be hollowed out!
+        data[idx] = 18;
+        data[idx + 1] = 18;
+        data[idx + 2] = 22;
+      } else {
+        data[idx] = 244;
+        data[idx + 1] = 114;
+        data[idx + 2] = 182;
+      }
+      data[idx + 3] = 255;
+    }
+  }
+  // Paint tiny stray background doodle (2x2) near edge (2..4, 2..4)
+  for (let y = 2; y < 4; y++) {
+    for (let x = 2; x < 4; x++) {
+      const idx = (y * w + x) * 4;
+      data[idx] = 236;
+      data[idx + 1] = 72;
+      data[idx + 2] = 153;
+      data[idx + 3] = 255;
+    }
+  }
+
+  const res = keyOutDarkBackgroundAndStrayIslands(data, w, h);
+  assert.ok(res.removedBackgroundPixels > 500);
+  assert.equal(res.removedIslandCount, 1);
+  assert.equal(res.keptMainComponentPixels, 400);
+
+  // Outer corner should be alpha=0
+  assert.equal(data[3], 0);
+  // Stray doodle should be alpha=0
+  assert.equal(data[(2 * w + 2) * 4 + 3], 0);
+  // Internal dark hoodie pixel must remain opaque (alpha=255)
+  assert.equal(data[(20 * w + 20) * 4 + 3], 255);
+});
+

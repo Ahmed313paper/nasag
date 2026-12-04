@@ -28,7 +28,7 @@ import {
 import type { DominoRescueResult } from '../utils/timeRescue';
 import { t } from '../utils/i18n';
 import { DominoRescuePanel } from './DominoRescueModal';
-import { MioCompanion } from './MioCompanion';
+import { MioStageCapsule } from './mio/MioStageCapsule';
 
 interface TodayViewProps {
   blocks: TimeBlock[];
@@ -37,6 +37,8 @@ interface TodayViewProps {
   accentColor: string;
   currentHourFloat: number;
   mioState: MioBehavioralState;
+  celebrateTick?: number;
+  onToggleMioMute?: (muted: boolean) => void;
   onMioAction: (chipId: string, targetBlockId?: string) => void;
   onToggleHabit: (habitId: string) => void;
   onOpenAddHabit: () => void;
@@ -75,6 +77,8 @@ export const TodayView: React.FC<TodayViewProps> = ({
   accentColor,
   currentHourFloat,
   mioState,
+  celebrateTick = 0,
+  onToggleMioMute,
   onMioAction,
   onToggleHabit,
   onOpenAddHabit,
@@ -135,12 +139,16 @@ export const TodayView: React.FC<TodayViewProps> = ({
       {/* Side Panel (Right in RTL): Mio Companion + Quick Habit Strips + Summary */}
       <div className="lg:col-span-5 flex flex-col gap-3.5 lg:overflow-y-auto lg:pe-1 shrink-0">
         {settings.mioVisible && (
-          <MioCompanion
+          <MioStageCapsule
             state={mioState}
             lang={lang}
             theme={settings.theme}
             tone={settings.mioTone}
             accentColor={accentColor}
+            mioMuted={settings.mioMuted}
+            celebrateTick={celebrateTick}
+            compact={Boolean(rescueActive && rescueResult)}
+            onToggleMute={onToggleMioMute}
             onChipAction={onMioAction}
           />
         )}
