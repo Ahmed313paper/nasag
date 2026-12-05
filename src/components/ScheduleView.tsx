@@ -80,9 +80,9 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
   );
 
   const cardClass = isLight
-    ? 'bg-white border-zinc-200 text-zinc-900'
+    ? 'bg-white border-[#E5E7EB] text-[#111827]'
     : 'bg-[#141418] border-white/[0.07] text-zinc-100';
-  const mutedText = isLight ? 'text-zinc-500' : 'text-zinc-400';
+  const mutedText = isLight ? 'text-[#4B5563]' : 'text-zinc-400';
 
   const handleSaveAsImage = () => {
     const ok = exportWeeklyScheduleAsPng(
@@ -115,7 +115,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             onClick={handleSaveAsImage}
             className={`min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               isLight
-                ? 'border-zinc-200 text-zinc-800 hover:bg-zinc-100'
+                ? 'bg-white border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                 : 'border-white/10 text-zinc-200 hover:bg-white/5'
             }`}
           >
@@ -156,7 +156,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 active
                   ? 'text-white border-transparent shadow-sm'
                   : isLight
-                    ? 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
+                    ? 'bg-white border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                     : 'bg-[#141418] border-white/[0.07] text-zinc-300 hover:bg-white/5'
               }`}
               style={active ? { backgroundColor: accentColor } : undefined}
@@ -241,7 +241,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                           ? 'bg-pink-50/70 border-pink-400'
                           : 'bg-pink-500/10 border-pink-500/50'
                         : isLight
-                          ? 'bg-zinc-50 border-zinc-200'
+                          ? 'bg-[#F6F7FB] border-[#E5E7EB]'
                           : 'bg-[#0B0B0E] border-white/[0.06]'
                     }`}
                   >
@@ -292,7 +292,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                       aria-label={`Delete ${title}`}
                       className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center shrink-0 cursor-pointer ${
                         isLight
-                          ? 'text-zinc-400 hover:text-rose-600 hover:bg-rose-50'
+                          ? 'text-[#4B5563] hover:text-rose-600 hover:bg-rose-50'
                           : 'text-zinc-500 hover:text-rose-400 hover:bg-white/5'
                       }`}
                     >
@@ -332,7 +332,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   key={dl.id}
                   className={`rounded-xl border p-3.5 ${
                     isLight
-                      ? 'bg-zinc-50 border-zinc-200'
+                      ? 'bg-[#F6F7FB] border-[#E5E7EB]'
                       : 'bg-[#0B0B0E] border-white/[0.06]'
                   }`}
                 >
@@ -355,7 +355,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                       aria-label={`Delete ${title}`}
                       className={`min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center shrink-0 cursor-pointer ${
                         isLight
-                          ? 'text-zinc-400 hover:text-rose-600'
+                          ? 'text-[#4B5563] hover:text-rose-600'
                           : 'text-zinc-500 hover:text-rose-400'
                       }`}
                     >
@@ -364,14 +364,18 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   </div>
 
                   {cd.expired ? (
-                    <div className="text-xs font-bold text-rose-400 mb-2">
+                    <div
+                      className={`text-xs font-bold mb-2 ${
+                        isLight ? 'text-rose-600' : 'text-rose-400'
+                      }`}
+                    >
                       {copy.schedule.expiredLabel}
                     </div>
                   ) : (
                     <div className="grid grid-cols-3 gap-2 text-center my-2.5">
                       <div
                         className={`rounded-lg py-1.5 ${
-                          isLight ? 'bg-white' : 'bg-[#141418]'
+                          isLight ? 'bg-white border border-[#E5E7EB]' : 'bg-[#141418]'
                         }`}
                       >
                         <div className="text-lg font-bold font-mono-tabular">
@@ -383,7 +387,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                       </div>
                       <div
                         className={`rounded-lg py-1.5 ${
-                          isLight ? 'bg-white' : 'bg-[#141418]'
+                          isLight ? 'bg-white border border-[#E5E7EB]' : 'bg-[#141418]'
                         }`}
                       >
                         <div className="text-lg font-bold font-mono-tabular">
@@ -395,7 +399,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                       </div>
                       <div
                         className={`rounded-lg py-1.5 ${
-                          isLight ? 'bg-white' : 'bg-[#141418]'
+                          isLight ? 'bg-white border border-[#E5E7EB]' : 'bg-[#141418]'
                         }`}
                       >
                         <div className="text-lg font-bold font-mono-tabular">
@@ -411,7 +415,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                   {/* Shrinking progress bar */}
                   <div
                     className={`h-1.5 rounded-full overflow-hidden ${
-                      isLight ? 'bg-zinc-200' : 'bg-white/[0.07]'
+                      isLight ? 'bg-[#E5E7EB]' : 'bg-white/[0.07]'
                     }`}
                   >
                     <div

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Headphones, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'motion/react';
 import type {
@@ -34,6 +34,19 @@ interface MioStageCapsuleProps {
   onChipAction: (chipId: string, targetBlockId?: string) => void;
 }
 
+const CELEBRATORY_CHIP_IDS = new Set([
+  'confirm_rescue',
+  'start_day',
+  'reschedule_evening',
+  'do_now',
+  'start_wind_down',
+  'next_block',
+  'reward_break',
+  'quick_focus',
+  'explore_app',
+  'add_block',
+]);
+
 export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
   state,
   lang,
@@ -57,8 +70,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
   const [tapCount, setTapCount] = useState(0);
   const [tapSpeechOverride, setTapSpeechOverride] = useState<string | null>(null);
   const [isReacting, setIsReacting] = useState(false);
-  const [isEnteringWave, setIsEnteringWave] = useState(true);
-  const [isTalking, setIsTalking] = useState(false);
+  const [isTalking, setIsTalking] = useState(true);
   const [burstKey, setBurstKey] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
 
@@ -87,28 +99,32 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
     focusPhase,
   });
 
-  const triggerTalkingWindow = () => {
+  const triggerTalkingWindow = useCallback(() => {
     if (talkTimerRef.current) window.clearTimeout(talkTimerRef.current);
     setIsTalking(true);
     talkTimerRef.current = window.setTimeout(() => {
       setIsTalking(false);
-    }, 1200);
-  };
-
-  // Entrance wave on mount (arm wave only, without overriding active focus/sleep/alert mood)
-  useEffect(() => {
-    const id = window.setTimeout(() => setIsEnteringWave(false), 900);
-    return () => window.clearTimeout(id);
+    }, 1400);
   }, []);
 
-  // Cleanup timers on unmount
+  const triggerHappyBurst = useCallback((durationMs = 1400) => {
+    setBurstKey((k) => k + 1);
+    setIsReacting(true);
+    if (reactTimerRef.current) window.clearTimeout(reactTimerRef.current);
+    reactTimerRef.current = window.setTimeout(() => {
+      setIsReacting(false);
+    }, durationMs);
+  }, []);
+
+  // Initial opening speaking window (1.4s) on mount
   useEffect(() => {
+    triggerTalkingWindow();
     return () => {
       if (reactTimerRef.current) window.clearTimeout(reactTimerRef.current);
       if (tapSpeechTimerRef.current) window.clearTimeout(tapSpeechTimerRef.current);
       if (talkTimerRef.current) window.clearTimeout(talkTimerRef.current);
     };
-  }, []);
+  }, [triggerTalkingWindow]);
 
   // Typewriter reveal for displayed speech
   useEffect(() => {
@@ -136,7 +152,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
     return () => window.clearInterval(interval);
   }, [activeSpeech]);
 
-  // Trigger audio cues & lip-sync when automated behavioral state changes
+  // Trigger audio cues & 1.4s speaking bounce whenever Mio's message or trigger changes
   useEffect(() => {
     const firstRun = prevStateSpeechRef.current === null;
     const speechChanged = prevStateSpeechRef.current !== baseSpeech;
@@ -147,15 +163,11 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
     if (firstRun) return;
 
     if (speechChanged || triggerChanged) {
-      // Automated state transition overrides transient tap text so real alerts show immediately
       setTapSpeechOverride(null);
       triggerTalkingWindow();
 
       if (state.trigger === 'completed') {
-        setBurstKey((k) => k + 1);
-        setIsReacting(true);
-        if (reactTimerRef.current) window.clearTimeout(reactTimerRef.current);
-        reactTimerRef.current = window.setTimeout(() => setIsReacting(false), 1200);
+        triggerHappyBurst(1100);
         playMioCelebrate();
       } else if (state.trigger === 'rescue' || state.trigger === 'overdue') {
         playMioAlert();
@@ -163,7 +175,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
         playMioSpeak();
       }
     }
-  }, [baseSpeech, state.trigger]);
+  }, [baseSpeech, state.trigger, triggerHappyBurst, triggerTalkingWindow]);
 
   // External celebration pulse (e.g., habit checked on Today view)
   useEffect(() => {
@@ -173,8 +185,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
 
     mioSounds.unlock();
     playMioCelebrate();
-    setBurstKey((k) => k + 1);
-    setIsReacting(true);
+    triggerHappyBurst(820);
     triggerTalkingWindow();
 
     const celebrateMsg =
@@ -183,14 +194,11 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
         : 'Awesome! Another streak point locked in today ✨';
     setTapSpeechOverride(celebrateMsg);
 
-    if (reactTimerRef.current) window.clearTimeout(reactTimerRef.current);
-    reactTimerRef.current = window.setTimeout(() => setIsReacting(false), 650);
-
     if (tapSpeechTimerRef.current) window.clearTimeout(tapSpeechTimerRef.current);
     tapSpeechTimerRef.current = window.setTimeout(() => {
       setTapSpeechOverride(null);
     }, 3400);
-  }, [celebrateTick, lang]);
+  }, [celebrateTick, lang, triggerHappyBurst, triggerTalkingWindow]);
 
   const handleTapPuppet = () => {
     mioSounds.unlock();
@@ -199,19 +207,27 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
     const nextCount = tapCount + 1;
     setTapCount(nextCount);
     setTapSpeechOverride(getNextMioTapReaction(nextCount - 1, lang));
-    setBurstKey((k) => k + 1);
-    setIsReacting(true);
+    triggerHappyBurst(1400);
     triggerTalkingWindow();
-
-    if (reactTimerRef.current) window.clearTimeout(reactTimerRef.current);
-    reactTimerRef.current = window.setTimeout(() => {
-      setIsReacting(false);
-    }, 650);
 
     if (tapSpeechTimerRef.current) window.clearTimeout(tapSpeechTimerRef.current);
     tapSpeechTimerRef.current = window.setTimeout(() => {
       setTapSpeechOverride(null);
     }, 4500);
+  };
+
+  const handleChipClick = (chipId: string) => {
+    mioSounds.unlock();
+    triggerTalkingWindow();
+
+    if (CELEBRATORY_CHIP_IDS.has(chipId)) {
+      playMioCelebrate();
+      triggerHappyBurst(1400);
+    } else {
+      playMioSpeak();
+    }
+
+    onChipAction(chipId, state.targetBlockId);
   };
 
   const handleToggleMute = () => {
@@ -242,11 +258,13 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
 
   const borderTint =
     effectiveMood === 'alert'
-      ? 'border-amber-500/40'
+      ? isLight
+        ? 'border-rose-300'
+        : 'border-rose-500/45'
       : effectiveMood === 'happy'
-        ? 'border-pink-500/45'
+        ? 'border-pink-500/50'
         : isLight
-          ? 'border-pink-300/70'
+          ? 'border-[#E5E7EB]'
           : 'border-[#EC4899]/25';
 
   return (
@@ -260,17 +278,17 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
         compact ? 'min-h-[170px] sm:min-h-[174px] p-3.5 sm:p-4' : 'min-h-[170px] sm:min-h-[188px] p-4 sm:p-5'
       } shadow-sm overflow-hidden flex items-center ${
         isLight
-          ? 'bg-gradient-to-br from-white via-pink-50/40 to-white text-zinc-900'
+          ? 'bg-white text-[#111827]'
           : 'bg-[#111116] text-zinc-100'
       }`}
     >
       <div className="relative z-10 w-full flex items-center gap-3 sm:gap-5">
         {/* Right Side in RTL (Left in LTR): Interactive Animated Puppet Stage */}
         <div className="relative shrink-0 flex items-center justify-center">
-
           <button
             type="button"
             onClick={handleTapPuppet}
+            data-testid="mio-tap-target"
             aria-label={
               lang === 'ar'
                 ? 'تفاعل مع مِيو — انقر لتغيير الحالة والتحدث'
@@ -281,7 +299,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
             <MioLivePuppet
               mood={effectiveMood}
               isTalking={isTalking}
-              isReacting={isReacting || isEnteringWave}
+              isReacting={isReacting}
               headphonesOn={state.headphonesOn}
               accentColor={accentColor}
               burstKey={burstKey}
@@ -303,9 +321,9 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
           )}
         </div>
 
-        {/* Left Side in RTL (Right in LTR): Header + Mood + Typewriter Speech + 2 Action Chips + Mute Corner */}
+        {/* Left Side in RTL (Right in LTR): Header + Mood + Voice Equalizer + Typewriter Speech + 2 Action Chips + Mute */}
         <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5 self-stretch py-0.5">
-          {/* Top Row: Identity Badge + Live Mood Tag + Unobtrusive Sound Toggle in Top-End */}
+          {/* Top Row: Identity Badge + Live Mood Tag + Voice-Wave Equalizer + Sound Toggle */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center flex-wrap gap-1.5 min-w-0">
               <span
@@ -321,8 +339,8 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
                 className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border whitespace-nowrap ${
                   effectiveMood === 'alert'
                     ? isLight
-                      ? 'bg-amber-50 border-amber-200 text-amber-700'
-                      : 'bg-amber-500/12 border-amber-500/30 text-amber-300'
+                      ? 'bg-rose-50 border-rose-200 text-rose-700'
+                      : 'bg-rose-500/12 border-rose-500/35 text-rose-300'
                     : isLight
                       ? 'bg-pink-50 border-pink-200 text-pink-700'
                       : 'bg-pink-500/12 border-pink-500/25 text-pink-300'
@@ -331,10 +349,32 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
                 {moodLabel}
               </span>
 
+              {/* Animated Pink Voice-Wave Equalizer Bars while Mio speaks */}
+              {isTalking && (
+                <span
+                  data-testid="mio-voice-eq"
+                  aria-hidden="true"
+                  className="inline-flex items-end gap-[2.5px] h-3.5 px-1"
+                >
+                  <span
+                    className="w-[2.5px] h-3 rounded-full mio-voice-bar-1"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                  <span
+                    className="w-[2.5px] h-3.5 rounded-full mio-voice-bar-2"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                  <span
+                    className="w-[2.5px] h-2.5 rounded-full mio-voice-bar-3"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                </span>
+              )}
+
               {toneNote && (
                 <span
                   className={`hidden sm:inline text-[11px] ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                    isLight ? 'text-[#4B5563]' : 'text-zinc-400'
                   }`}
                 >
                   · {toneNote}
@@ -342,7 +382,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
               )}
             </div>
 
-            {/* Compact Unobtrusive Sound Toggle (top-left in RTL / top-right in LTR) */}
+            {/* Compact Sound Toggle */}
             <button
               type="button"
               onClick={handleToggleMute}
@@ -369,7 +409,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
               className={`min-w-[34px] min-h-[34px] w-[34px] h-[34px] rounded-xl border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                 isLight
                   ? muted
-                    ? 'bg-zinc-100 border-zinc-200 text-zinc-400 hover:text-zinc-700'
+                    ? 'bg-zinc-100 border-[#E5E7EB] text-[#4B5563] hover:text-[#111827]'
                     : 'bg-pink-50 border-pink-200 text-pink-600 hover:bg-pink-100'
                   : muted
                     ? 'bg-white/[0.04] border-white/10 text-zinc-500 hover:text-zinc-300'
@@ -388,7 +428,7 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
           <div
             className={`rounded-2xl border px-3.5 py-2.5 ${
               isLight
-                ? 'bg-zinc-50 border-zinc-200 text-zinc-900'
+                ? 'bg-[#F6F7FB] border-[#E5E7EB] text-[#111827]'
                 : 'bg-[#191922] border-white/[0.08] text-white'
             }`}
           >
@@ -416,15 +456,12 @@ export const MioStageCapsule: React.FC<MioStageCapsuleProps> = ({
                 <button
                   key={chip.id}
                   type="button"
-                  onClick={() => {
-                    mioSounds.unlock();
-                    onChipAction(chip.id, state.targetBlockId);
-                  }}
+                  onClick={() => handleChipClick(chip.id)}
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-transform active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                     isPrimary
                       ? 'text-white font-bold shadow-sm'
                       : isLight
-                        ? 'bg-[#F4F4F8] hover:bg-zinc-200 text-zinc-900 border border-[#EC4899]/45'
+                        ? 'bg-[#F6F7FB] hover:bg-zinc-200 text-[#111827] border border-[#EC4899]/45'
                         : 'bg-[#1E1E26] hover:bg-[#282834] text-white border border-[#EC4899]/40'
                   }`}
                   style={isPrimary ? { backgroundColor: accentColor } : undefined}

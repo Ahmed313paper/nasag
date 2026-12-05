@@ -32,6 +32,29 @@ const STORE_BRIDGE = 'bridgeEvents';
 const STORE_META = 'meta';
 
 const LS_FALLBACK_KEY = 'nasaq_db_fallback_v3';
+const LS_THEME_KEY = 'nasaq_theme';
+
+export function readSavedThemeSync(): AppSettings['theme'] {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const val = localStorage.getItem(LS_THEME_KEY);
+      if (val === 'light' || val === 'dark') return val;
+    }
+  } catch {
+    // ignore
+  }
+  return DEFAULT_SETTINGS.theme;
+}
+
+function writeSavedThemeSync(theme: AppSettings['theme']): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(LS_THEME_KEY, theme);
+    }
+  } catch {
+    // ignore
+  }
+}
 
 export interface PersistedState {
   blocks: TimeBlock[];
@@ -211,7 +234,12 @@ export async function loadPersistedState(): Promise<PersistedState> {
     }
 
     const storedSettings = (meta.settings as Partial<AppSettings> | undefined) || {};
-    const mergedSettings: AppSettings = { ...DEFAULT_SETTINGS, ...storedSettings };
+    const mergedSettings: AppSettings = {
+      ...DEFAULT_SETTINGS,
+      ...storedSettings,
+      accent: 'pink',
+    };
+    writeSavedThemeSync(mergedSettings.theme);
     const normalizedHabits = nextHabits.map((h) => ({
       ...h,
       completedToday: h.lastCompletedDate === todayKey ? h.completedToday : false,
@@ -325,12 +353,14 @@ export async function saveBridgeEvents(bridgeEvents: MivraSyncEvent[]): Promise<
 }
 
 export async function saveSettings(settings: AppSettings): Promise<void> {
+  const lockedSettings: AppSettings = { ...settings, accent: 'pink' };
+  writeSavedThemeSync(lockedSettings.theme);
   try {
     const db = await openDatabase();
-    await writeMetaEntry(db, 'settings', settings);
+    await writeMetaEntry(db, 'settings', lockedSettings);
     db.close();
   } catch {
-    syncFallback('settings', settings);
+    syncFallback('settings', lockedSettings);
   }
 }
 
@@ -359,6 +389,7 @@ export async function clearAllNasaqData(): Promise<PersistedState> {
     settings: DEFAULT_SETTINGS,
     hasSeenWelcome: false,
   };
+  writeSavedThemeSync(DEFAULT_SETTINGS.theme);
   try {
     const db = await openDatabase();
     await Promise.all([

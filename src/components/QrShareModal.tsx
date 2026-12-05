@@ -66,7 +66,9 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={copy.modals.cancel}
-            className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer"
+            className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center cursor-pointer ${
+              isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -83,7 +85,7 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({
           )}
         </div>
 
-        <p className="text-xs font-mono-tabular text-zinc-400 truncate mb-4">{shareUrl}</p>
+        <p className={`text-xs font-mono-tabular truncate mb-4 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>{shareUrl}</p>
 
         <button
           type="button"

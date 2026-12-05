@@ -101,13 +101,15 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
             <p className="text-xs font-semibold mt-1 truncate" style={{ color: accentColor }}>
               {deadlineTitle}
             </p>
-            <p className="text-xs text-zinc-400 mt-0.5">{copy.slicer.subtitle}</p>
+            <p className={`text-xs mt-0.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>{copy.slicer.subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={copy.modals.cancel}
-            className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer shrink-0"
+            className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center cursor-pointer shrink-0 ${
+              isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -116,7 +118,7 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
         <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
           {/* Estimated Hours Input (Rule 12) */}
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+            <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
               {copy.slicer.hoursLabel}
             </label>
             <input
@@ -157,7 +159,7 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
 
           {/* Chunk Size Selector */}
           <div>
-            <div className="text-xs font-medium text-zinc-400 mb-1.5">
+            <div className={`text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
               {copy.slicer.chunkLabel}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -187,7 +189,7 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
           {/* Detected Golden Gaps Preview */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold text-zinc-400">
+              <h3 className={`text-xs font-bold ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                 {copy.slicer.goldenGapsTitle}
               </h3>
               <span className="text-xs font-mono-tabular font-bold" style={{ color: accentColor }}>
@@ -196,7 +198,9 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
             </div>
 
             {plan.slices.length === 0 ? (
-              <p className="text-xs text-zinc-400 py-5 text-center border border-dashed border-white/10 rounded-xl">
+              <p className={`text-xs py-5 text-center border border-dashed rounded-xl ${
+                isLight ? 'text-[#4B5563] border-[#E5E7EB]' : 'text-zinc-400 border-white/10'
+              }`}>
                 {copy.slicer.noGaps}
               </p>
             ) : (
@@ -213,11 +217,11 @@ export const DeadlineSlicerModal: React.FC<DeadlineSlicerModalProps> = ({
                     <div className="min-w-0">
                       <div className="text-xs font-bold">
                         {lang === 'ar' ? slice.dayLabelAr : slice.dayLabelEn} ·{' '}
-                        <span className="font-mono-tabular text-zinc-400">
+                        <span className={`font-mono-tabular ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                           {slice.dateKey}
                         </span>
                       </div>
-                      <div className="text-[11px] text-zinc-400 font-mono-tabular mt-0.5">
+                      <div className={`text-[11px] font-mono-tabular mt-0.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                         {formatHourLabel(slice.startHour, timeFormat, lang)} ·{' '}
                         {formatDuration(slice.durationMinutes, lang)}
                       </div>

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
+  Check,
   ChevronDown,
   ChevronLeft,
   Clock,
@@ -8,21 +9,16 @@ import {
   FileJson,
   Globe,
   Info,
-  Link2,
-  Palette,
+  Moon,
   QrCode,
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Sun,
   Trash2,
   Upload,
 } from 'lucide-react';
-import { useAppBridge } from '../context/AppBridgeContext';
-import type {
-  AccentTheme,
-  AppSettings,
-  MioTone,
-} from '../types/nasaq';
+import type { AppSettings, MioTone, ThemeMode } from '../types/nasaq';
 import { ACCENT_PALETTES } from '../utils/logic';
 import { t } from '../utils/i18n';
 import { NasaqAppIconBadge, NasaqHourglassMark } from './NasaqLogo';
@@ -30,11 +26,10 @@ import { NasaqAppIconBadge, NasaqHourglassMark } from './NasaqLogo';
 export type SettingsRowId =
   | 'dataManager'
   | 'backupJson'
-  | 'visualAccent'
+  | 'appearance'
   | 'mioOptions'
   | 'timeFormat'
   | 'language'
-  | 'ecosystemSync'
   | 'downloads'
   | 'updates'
   | 'shareQr'
@@ -78,13 +73,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [updateMsg, setUpdateMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
-  const { bridgeEvents, simulateEcosystemBooking } = useAppBridge();
 
   const cardBg = isLight
-    ? 'bg-white border-zinc-200 text-zinc-900'
+    ? 'bg-white border-[#E5E7EB] text-[#111827]'
     : 'bg-[#141418] border-white/[0.06] text-zinc-100';
-  const dividerColor = isLight ? 'divide-zinc-200' : 'divide-white/[0.06]';
-  const mutedText = isLight ? 'text-zinc-500' : 'text-zinc-400';
+  const dividerColor = isLight ? 'divide-[#E5E7EB]' : 'divide-white/[0.06]';
+  const mutedText = isLight ? 'text-[#4B5563]' : 'text-zinc-400';
 
   const handleCheckUpdate = async () => {
     try {
@@ -113,8 +107,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           type="button"
           onClick={() => onToggleRow(id)}
           aria-expanded={isExpanded}
+          data-testid={`settings-row-${id}`}
           className={`w-full min-h-[58px] px-4 py-3 flex items-center justify-between gap-3 text-start transition-colors cursor-pointer ${
-            isLight ? 'hover:bg-zinc-50' : 'hover:bg-white/[0.03]'
+            isLight ? 'hover:bg-[#F6F7FB]' : 'hover:bg-white/[0.03]'
           }`}
         >
           {/* Right side in RTL: tinted pink icon + title */}
@@ -122,7 +117,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <span
               className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                backgroundColor: `rgba(${ACCENT_PALETTES[settings.accent].rgb}, 0.14)`,
+                backgroundColor: `rgba(${ACCENT_PALETTES.pink.rgb}, 0.14)`,
                 color: accentColor,
               }}
             >
@@ -152,7 +147,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div
             className={`px-4 pb-4 pt-1 border-t ${
               isLight
-                ? 'bg-zinc-50/70 border-zinc-200/70'
+                ? 'bg-[#F6F7FB] border-[#E5E7EB]'
                 : 'bg-[#0D0D11] border-white/[0.05]'
             }`}
           >
@@ -187,7 +182,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </section>
 
-      {/* (b) Settings Header + V1.0 & offline status */}
+      {/* (b) Settings Header + V1.2 & offline status */}
       <div className="flex items-center justify-between px-1">
         <h2 className="text-base font-bold">{copy.settings.headerTitle}</h2>
         <div className={`flex items-center gap-2 text-xs ${mutedText}`}>
@@ -205,7 +200,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <section
         className={`rounded-2xl border p-4 flex items-center justify-between gap-3 ${
           isLight
-            ? 'bg-zinc-900 border-zinc-800 text-zinc-100'
+            ? 'bg-[#111827] border-[#1F2937] text-white'
             : 'bg-[#101014] border-white/[0.08] text-zinc-100'
         }`}
       >
@@ -213,7 +208,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div
             className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
             style={{
-              backgroundColor: `rgba(${ACCENT_PALETTES[settings.accent].rgb}, 0.16)`,
+              backgroundColor: `rgba(${ACCENT_PALETTES.pink.rgb}, 0.16)`,
               color: accentColor,
             }}
           >
@@ -260,7 +255,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="min-h-[42px] px-4 py-2 rounded-xl border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-rose-500/10 cursor-pointer"
+                  className={`min-h-[42px] px-4 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer ${
+                    isLight
+                      ? 'border-rose-300 text-rose-600 hover:bg-rose-50'
+                      : 'border-rose-500/30 text-rose-400 hover:bg-rose-500/10'
+                  }`}
                 >
                   <Trash2 className="w-4 h-4" />
                   <span>{copy.settings.resetBtn}</span>
@@ -280,7 +279,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="min-h-[42px] px-4 py-2 rounded-xl border border-white/10 text-xs cursor-pointer"
+                    className={`min-h-[42px] px-4 py-2 rounded-xl border text-xs cursor-pointer ${
+                      isLight
+                        ? 'border-[#E5E7EB] text-[#111827] hover:bg-white'
+                        : 'border-white/10 text-zinc-200 hover:bg-white/5'
+                    }`}
                   >
                     {copy.modals.cancel}
                   </button>
@@ -311,7 +314,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   onClick={() => fileInputRef.current?.click()}
                   className={`min-h-[42px] px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer ${
                     isLight
-                      ? 'border-zinc-300 text-zinc-800 hover:bg-zinc-100'
+                      ? 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-zinc-50'
                       : 'border-white/15 text-zinc-200 hover:bg-white/5'
                   }`}
                 >
@@ -344,35 +347,89 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </h3>
         <div className={`rounded-2xl border overflow-hidden divide-y ${cardBg} ${dividerColor}`}>
           {renderRow(
-            'visualAccent',
-            <Palette className="w-4 h-4" />,
-            copy.settings.visualAccent,
-            lang === 'ar'
-              ? ACCENT_PALETTES[settings.accent].labelAr
-              : ACCENT_PALETTES[settings.accent].labelEn,
-            <div className="pt-2 grid grid-cols-3 gap-2">
-              {(['pink', 'rose', 'fuchsia'] as AccentTheme[]).map((key) => {
-                const pal = ACCENT_PALETTES[key];
-                const active = settings.accent === key;
+            'appearance',
+            isLight ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />,
+            copy.settings.themeRow,
+            isLight ? copy.settings.themeLightBadge : copy.settings.themeDarkBadge,
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(
+                [
+                  {
+                    mode: 'dark' as ThemeMode,
+                    title: copy.settings.themeDarkTitle,
+                    desc: copy.settings.themeDarkDesc,
+                    icon: Moon,
+                    previewBg: '#050507',
+                    previewCard: '#141418',
+                  },
+                  {
+                    mode: 'light' as ThemeMode,
+                    title: copy.settings.themeLightTitle,
+                    desc: copy.settings.themeLightDesc,
+                    icon: Sun,
+                    previewBg: '#F6F7FB',
+                    previewCard: '#FFFFFF',
+                  },
+                ] as const
+              ).map((option) => {
+                const active = settings.theme === option.mode;
+                const ModeIcon = option.icon;
                 return (
                   <button
-                    key={key}
+                    key={option.mode}
                     type="button"
-                    onClick={() => onUpdateSettings({ accent: key })}
-                    className={`min-h-[42px] px-2.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer ${
+                    data-testid={`theme-option-${option.mode}`}
+                    aria-pressed={active}
+                    onClick={() => onUpdateSettings({ theme: option.mode })}
+                    className={`rounded-2xl border p-3 text-start transition-all cursor-pointer flex items-start justify-between gap-3 ${
                       active
-                        ? 'border-pink-400 bg-pink-500/15'
+                        ? isLight
+                          ? 'bg-pink-50 border-[#EC4899] ring-1 ring-[#EC4899]/30'
+                          : 'bg-pink-500/12 border-[#EC4899] ring-1 ring-[#EC4899]/30'
                         : isLight
-                          ? 'border-zinc-200'
-                          : 'border-white/10'
+                          ? 'bg-white border-[#E5E7EB] hover:border-pink-300'
+                          : 'bg-[#141418] border-white/10 hover:border-white/25'
                     }`}
                   >
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0"
+                        style={{
+                          backgroundColor: option.previewBg,
+                          borderColor:
+                            option.mode === 'light'
+                              ? '#E5E7EB'
+                              : 'rgba(255,255,255,0.14)',
+                        }}
+                      >
+                        <ModeIcon
+                          className="w-4 h-4"
+                          style={{
+                            color: option.mode === 'dark' ? '#F472B6' : '#EC4899',
+                          }}
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold leading-snug">
+                          {option.title}
+                        </div>
+                        <p className={`text-[11px] mt-0.5 leading-relaxed ${mutedText}`}>
+                          {option.desc}
+                        </p>
+                      </div>
+                    </div>
+
                     <span
-                      className="w-3.5 h-3.5 rounded-full shrink-0"
-                      style={{ backgroundColor: pal.primary }}
-                    />
-                    <span className="truncate">
-                      {lang === 'ar' ? pal.labelAr : pal.labelEn}
+                      className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                        active
+                          ? 'text-white'
+                          : isLight
+                            ? 'border border-[#E5E7EB] text-transparent'
+                            : 'border border-white/15 text-transparent'
+                      }`}
+                      style={active ? { backgroundColor: accentColor } : undefined}
+                    >
+                      <Check className="w-3 h-3" strokeWidth={3} />
                     </span>
                   </button>
                 );
@@ -431,7 +488,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                           active
                             ? 'text-white border-transparent'
                             : isLight
-                              ? 'border-zinc-200 text-zinc-700'
+                              ? 'bg-white border-[#E5E7EB] text-[#111827]'
                               : 'border-white/10 text-zinc-300'
                         }`}
                         style={active ? { backgroundColor: accentColor } : undefined}
@@ -462,7 +519,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       active
                         ? 'text-white border-transparent'
                         : isLight
-                          ? 'border-zinc-200 text-zinc-700'
+                          ? 'bg-white border-[#E5E7EB] text-[#111827]'
                           : 'border-white/10 text-zinc-300'
                     }`}
                     style={active ? { backgroundColor: accentColor } : undefined}
@@ -487,7 +544,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   settings.language === 'ar'
                     ? 'text-white border-transparent'
                     : isLight
-                      ? 'border-zinc-200 text-zinc-700'
+                      ? 'bg-white border-[#E5E7EB] text-[#111827]'
                       : 'border-white/10 text-zinc-300'
                 }`}
                 style={
@@ -505,7 +562,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   settings.language === 'en'
                     ? 'text-white border-transparent'
                     : isLight
-                      ? 'border-zinc-200 text-zinc-700'
+                      ? 'bg-white border-[#E5E7EB] text-[#111827]'
                       : 'border-white/10 text-zinc-300'
                 }`}
                 style={
@@ -527,53 +584,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {copy.settings.groupSystem}
         </h3>
         <div className={`rounded-2xl border overflow-hidden divide-y ${cardBg} ${dividerColor}`}>
-          {renderRow(
-            'ecosystemSync',
-            <Link2 className="w-4 h-4" />,
-            copy.settings.syncRow,
-            bridgeEvents.length > 0
-              ? `${bridgeEvents.length}`
-              : copy.settings.syncAction,
-            <div className="pt-2 flex flex-col gap-2.5">
-              <p className={`text-xs ${mutedText}`}>{copy.settings.syncDesc}</p>
-              <button
-                type="button"
-                onClick={() => simulateEcosystemBooking(lang)}
-                className="w-full min-h-[42px] px-3 rounded-xl text-white text-xs font-semibold cursor-pointer"
-                style={{ backgroundColor: accentColor }}
-              >
-                {copy.settings.syncPullBtn}
-              </button>
-              {bridgeEvents.length === 0 ? (
-                <p className={`text-[11px] ${mutedText}`}>{copy.settings.syncEmpty}</p>
-              ) : (
-                <div className="flex flex-col gap-1.5 pt-1">
-                  <div className={`text-[11px] font-semibold ${mutedText}`}>
-                    {copy.settings.syncRecentTitle}
-                  </div>
-                  {bridgeEvents.slice(0, 3).map((ev) => (
-                    <div
-                      key={ev.id}
-                      className={`text-xs rounded-xl border px-3 py-2 flex items-center justify-between gap-2 ${
-                        isLight
-                          ? 'bg-white border-zinc-200'
-                          : 'bg-[#141418] border-white/[0.06]'
-                      }`}
-                    >
-                      <span className="font-medium truncate">{ev.title}</span>
-                      <span
-                        className="text-[11px] font-semibold shrink-0"
-                        style={{ color: accentColor }}
-                      >
-                        {ev.sourceApp}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
           {renderRow(
             'downloads',
             <Download className="w-4 h-4" />,
@@ -606,7 +616,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 {copy.settings.updateAction}
               </button>
               {updateMsg && (
-                <p className="text-xs text-center font-medium text-emerald-400">
+                <p
+                  className={`text-xs text-center font-medium ${
+                    isLight ? 'text-emerald-700' : 'text-emerald-400'
+                  }`}
+                >
                   {updateMsg}
                 </p>
               )}
@@ -642,7 +656,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* (g) Signature Footer Card #141418 */}
+      {/* (g) Signature Footer Card */}
       <footer
         className={`rounded-2xl border p-4 flex items-center justify-between gap-3 mb-2 ${cardBg}`}
       >

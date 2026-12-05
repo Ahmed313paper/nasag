@@ -60,13 +60,15 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
             <Sparkles className="w-4 h-4 shrink-0" style={{ color: accentColor }} />
             <span>{copy.rescue.title}</span>
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">{copy.rescue.subtitle}</p>
+          <p className={`text-xs mt-0.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>{copy.rescue.subtitle}</p>
         </div>
         <button
           type="button"
           onClick={onCancel}
           aria-label={copy.rescue.cancelBtn}
-          className="min-w-[36px] min-h-[36px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer shrink-0"
+          className={`min-w-[36px] min-h-[36px] rounded-xl flex items-center justify-center cursor-pointer shrink-0 ${
+            isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+          }`}
         >
           <X className="w-4 h-4" />
         </button>
@@ -74,7 +76,7 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
 
       {/* Rule 12 Compliant Delay Input + Quick Presets */}
       <div>
-        <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+        <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
           {copy.rescue.delayLabel}
         </label>
         <input
@@ -122,7 +124,7 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
         }`}
       >
         <span className="flex items-center gap-1.5 font-medium">
-          <Lock className="w-3.5 h-3.5 text-zinc-400" />
+          <Lock className={`w-3.5 h-3.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`} />
           <span>{copy.rescue.fixedUntouched}</span>
         </span>
         <span className="font-mono-tabular font-bold">{fixedCount}</span>
@@ -131,7 +133,7 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
       {/* Live Visual Preview */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <h3 className="text-xs font-bold text-zinc-400">
+          <h3 className={`text-xs font-bold ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
             {copy.rescue.previewTitle}
           </h3>
           {rescueResult.totalSqueezedMinutes > 0 && (
@@ -142,7 +144,9 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
         </div>
 
         {rescueResult.changes.length === 0 ? (
-          <p className="text-xs text-zinc-400 py-3 text-center border border-dashed border-white/10 rounded-xl">
+          <p className={`text-xs py-3 text-center border border-dashed rounded-xl ${
+            isLight ? 'text-[#4B5563] border-[#E5E7EB]' : 'text-zinc-400 border-white/10'
+          }`}>
             {copy.rescue.noChanges}
           </p>
         ) : (
@@ -163,7 +167,7 @@ export const DominoRescuePanel: React.FC<DominoRescuePanelProps> = ({
                 >
                   <div className="text-xs font-bold mb-1">{title}</div>
                   <div className="flex items-center flex-wrap gap-1.5 text-[11px] tabular-nums">
-                    <span className="text-zinc-400 line-through">
+                    <span className={`line-through ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                       {formatHourLabel(chg.oldStartHour, timeFormat, lang)} ·{' '}
                       {formatDuration(chg.oldDurationMinutes, lang)}
                     </span>

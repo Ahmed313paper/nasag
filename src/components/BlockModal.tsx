@@ -108,7 +108,9 @@ export const BlockModal: React.FC<BlockModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={copy.modals.cancel}
-            className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer"
+            className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center cursor-pointer ${
+              isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -116,7 +118,7 @@ export const BlockModal: React.FC<BlockModalProps> = ({
 
         <div className="flex flex-col gap-3.5">
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+            <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
               {mode === 'block'
                 ? copy.modals.blockNameLabel
                 : copy.modals.habitNameLabel}
@@ -144,7 +146,7 @@ export const BlockModal: React.FC<BlockModalProps> = ({
           {mode === 'block' && (
             <>
               <div>
-                <div className="text-xs font-medium text-zinc-400 mb-1.5">
+                <div className={`text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                   {copy.modals.blockTypeLabel}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -175,7 +177,7 @@ export const BlockModal: React.FC<BlockModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.startHourLabel}
                   </label>
                   <input
@@ -192,7 +194,7 @@ export const BlockModal: React.FC<BlockModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  <label className={`block text-xs font-medium mb-1.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.durationLabel}
                   </label>
                   <input

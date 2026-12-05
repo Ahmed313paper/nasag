@@ -109,8 +109,9 @@ export const FocusView: React.FC<FocusViewProps> = ({
       : copy.focus.phaseFocus;
 
   const cardClass = isLight
-    ? 'bg-white border-zinc-200 text-zinc-900'
+    ? 'bg-white border-[#E5E7EB] text-[#111827]'
     : 'bg-[#141418] border-white/[0.07] text-zinc-100';
+  const mutedText = isLight ? 'text-[#4B5563]' : 'text-zinc-400';
 
   const channels: Array<{
     key: keyof AudioMixLevels;
@@ -161,7 +162,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
               onClick={onOpenZenMode}
               className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 isLight
-                  ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                  ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                   : 'border-white/10 text-zinc-200 hover:bg-white/5'
               }`}
             >
@@ -189,7 +190,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                     selected
                       ? 'text-white'
                       : isLight
-                        ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                        ? 'bg-[#F6F7FB] border border-[#E5E7EB] text-[#111827] hover:bg-zinc-200/70'
                         : 'bg-white/5 text-zinc-300 hover:bg-white/10'
                   }`}
                   style={selected ? { backgroundColor: ringColor } : undefined}
@@ -211,7 +212,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                   isOpenWatch
                     ? 'text-white border-transparent'
                     : isLight
-                      ? 'border-zinc-300 text-zinc-700'
+                      ? 'border-[#E5E7EB] text-[#111827]'
                       : 'border-white/15 text-zinc-300'
                 }`}
                 style={isOpenWatch ? { backgroundColor: ringColor } : undefined}
@@ -221,7 +222,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
 
               {!isOpenWatch && (
                 <div className="flex items-center gap-2">
-                  <span className="text-zinc-400">{copy.focus.customMinutesLabel}:</span>
+                  <span className={mutedText}>{copy.focus.customMinutesLabel}:</span>
                   <input
                     type="search"
                     inputMode="decimal"
@@ -235,7 +236,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                     }}
                     className={`w-16 min-h-[36px] px-2 rounded-xl border text-center font-mono-tabular outline-none ${
                       isLight
-                        ? 'bg-zinc-50 border-zinc-300 text-zinc-900'
+                        ? 'bg-[#F6F7FB] border-[#E5E7EB] text-[#111827]'
                         : 'bg-[#0B0B0E] border-white/15 text-zinc-100'
                     }`}
                   />
@@ -246,7 +247,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
 
           {/* Active Focus Target Title */}
           <div className="mb-4">
-            <span className="text-xs text-zinc-400">{copy.focus.focusingOn} </span>
+            <span className={`text-xs ${mutedText}`}>{copy.focus.focusingOn} </span>
             <h1 className="text-base sm:text-lg font-bold inline">{blockTitle}</h1>
           </div>
 
@@ -257,7 +258,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                 cx="100"
                 cy="100"
                 r={radius}
-                stroke={isLight ? '#e4e4e7' : 'rgba(255,255,255,0.08)'}
+                stroke={isLight ? '#E5E7EB' : 'rgba(255,255,255,0.08)'}
                 strokeWidth="10"
                 fill="none"
               />
@@ -284,7 +285,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
               >
                 {formatTimerMMSS(secondsValue)}
               </span>
-              <span className="text-[11px] text-zinc-400 mt-1">
+              <span className={`text-[11px] mt-1 ${mutedText}`}>
                 {isOpenWatch
                   ? copy.focus.openWatchLabel
                   : phase === 'break'
@@ -311,7 +312,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
               onClick={onReset}
               className={`min-h-[44px] px-4 py-2 rounded-2xl border font-semibold text-sm flex items-center gap-2 cursor-pointer ${
                 isLight
-                  ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                  ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                   : 'border-white/10 text-zinc-200 hover:bg-white/5'
               }`}
             >
@@ -325,7 +326,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                 onClick={() => onSwitchPhase(phase === 'focus' ? 'break' : 'focus')}
                 className={`min-h-[44px] px-3.5 py-2 rounded-2xl border text-xs font-semibold cursor-pointer ${
                   isLight
-                    ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                    ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                     : 'border-white/10 text-zinc-300 hover:bg-white/5'
                 }`}
               >
@@ -347,7 +348,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
             </button>
           </div>
 
-          <p className="text-[11px] text-zinc-500">{copy.focus.shortcutsHint}</p>
+          <p className={`text-[11px] ${mutedText}`}>{copy.focus.shortcutsHint}</p>
         </section>
 
         {/* Right Column: "Focus on This" Today Bridge + Synthetic Ambient Audio Mixer */}
@@ -366,7 +367,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                   activeBlock === null
                     ? 'text-white border-transparent'
                     : isLight
-                      ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                      ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                       : 'border-white/10 text-zinc-300 hover:bg-white/5'
                 }`}
                 style={activeBlock === null ? { backgroundColor: accentColor } : undefined}
@@ -385,7 +386,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                       active
                         ? 'text-white border-transparent'
                         : isLight
-                          ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                          ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                           : 'border-white/10 text-zinc-300 hover:bg-white/5'
                     }`}
                     style={active ? { backgroundColor: accentColor } : undefined}
@@ -413,14 +414,18 @@ export const FocusView: React.FC<FocusViewProps> = ({
                   <button
                     type="button"
                     onClick={onMuteAudio}
-                    className="min-h-[34px] px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+                    className={`min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
+                      isLight
+                        ? 'bg-rose-50 text-rose-600'
+                        : 'bg-rose-500/15 text-rose-400'
+                    }`}
                   >
                     <VolumeX className="w-3.5 h-3.5" />
                     <span>{copy.focus.muteAll}</span>
                   </button>
                 )}
               </div>
-              <p className="text-[11px] text-zinc-400 mb-4">{copy.focus.mixerDesc}</p>
+              <p className={`text-[11px] mb-4 ${mutedText}`}>{copy.focus.mixerDesc}</p>
 
               <div className="flex flex-col gap-3.5">
                 {channels.map((ch) => {
@@ -436,7 +441,7 @@ export const FocusView: React.FC<FocusViewProps> = ({
                           />
                           <span>{ch.label}</span>
                         </span>
-                        <span className="font-mono-tabular text-zinc-400">{val}%</span>
+                        <span className={`font-mono-tabular ${mutedText}`}>{val}%</span>
                       </div>
                       <input
                         type="range"

@@ -4,9 +4,7 @@ import {
   CalendarDays,
   Clock,
   Download,
-  Moon,
   Settings as SettingsIcon,
-  Sun,
   Timer,
 } from 'lucide-react';
 import type {
@@ -48,6 +46,7 @@ import {
 import {
   clearAllNasaqData,
   loadPersistedState,
+  readSavedThemeSync,
   saveActivityHistory,
   saveBlocks,
   saveBridgeEvents,
@@ -102,7 +101,10 @@ function NasaqShell() {
   const [deadlines, setDeadlines] = useState<DeadlineItem[]>([]);
   const [activityHistory, setActivityHistory] = useState<DailyActivityRecord[]>([]);
   const [bridgeEvents, setBridgeEvents] = useState<MivraSyncEvent[]>([]);
-  const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<AppSettings>(() => ({
+    ...DEFAULT_SETTINGS,
+    theme: readSavedThemeSync(),
+  }));
   const [hasSeenWelcome, setHasSeenWelcome] = useState(false);
 
   const [currentHourFloat, setCurrentHourFloat] = useState(() => getCurrentHourFloat());
@@ -149,7 +151,7 @@ function NasaqShell() {
   const { isInstallable, isInstalled, os, install } = usePWAInstall();
   const isOnline = useOnlineStatus();
 
-  const accentPalette = ACCENT_PALETTES[settings.accent] || ACCENT_PALETTES.pink;
+  const accentPalette = ACCENT_PALETTES.pink;
   const accentColor = accentPalette.primary;
   const copy = t(settings.language);
   const audioPlaying = useMemo(() => isAudioMixActive(audioMix), [audioMix]);
@@ -200,7 +202,7 @@ function NasaqShell() {
       document.body.className = 'bg-[#050507] text-zinc-100 antialiased';
     } else {
       html.classList.remove('dark');
-      document.body.className = 'bg-[#F4F4F6] text-zinc-900 antialiased';
+      document.body.className = 'bg-[#F6F7FB] text-[#111827] antialiased';
     }
     html.style.setProperty('--nasaq-accent', accentPalette.primary);
     html.style.setProperty('--nasaq-accent-soft', accentPalette.soft);
@@ -428,7 +430,7 @@ function NasaqShell() {
 
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((prev) => {
-      const next = { ...prev, ...patch };
+      const next: AppSettings = { ...prev, ...patch, accent: 'pink' };
       saveSettings(next);
       return next;
     });
@@ -906,7 +908,11 @@ function NasaqShell() {
 
   if (!hydrated) {
     return (
-      <div className="h-[100dvh] w-full bg-[#050507] flex items-center justify-center">
+      <div
+        className={`h-[100dvh] w-full flex items-center justify-center ${
+          isLight ? 'bg-[#F6F7FB]' : 'bg-[#050507]'
+        }`}
+      >
         <NasaqAppIconBadge sizeClass="w-14 h-14 rounded-2xl" accentColor={accentColor} />
       </div>
     );
@@ -920,15 +926,17 @@ function NasaqShell() {
       onNotify={showToast}
     >
       <div
+        data-testid="nasaq-shell"
+        data-theme={settings.theme}
         className={`h-[100dvh] w-full overflow-hidden flex flex-col px-safe ${
-          isLight ? 'bg-[#F4F4F6] text-zinc-900' : 'bg-[#050507] text-zinc-100'
+          isLight ? 'bg-[#F6F7FB] text-[#111827]' : 'bg-[#050507] text-zinc-100'
         }`}
       >
-      {/* Top Header Bar */}
+      {/* Top Header Bar (Ultra-clean: brand mark + conditional Smart Download button only) */}
       <header
         className={`pt-safe pb-2 px-4 border-b flex items-center justify-between gap-4 shrink-0 ${
           isLight
-            ? 'bg-white/90 border-zinc-200'
+            ? 'bg-white/95 border-[#E5E7EB]'
             : 'bg-[#09090B]/95 border-white/[0.06]'
         }`}
       >
@@ -939,8 +947,8 @@ function NasaqShell() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {!isInstalled && (
+        {!isInstalled && (
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setShowDownloadModal(true)}
@@ -950,28 +958,8 @@ function NasaqShell() {
               <Download className="w-3.5 h-3.5" />
               <span>{copy.downloadApp}</span>
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() =>
-              updateSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })
-            }
-            aria-label={
-              settings.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-            }
-            className={`min-w-[38px] min-h-[38px] rounded-xl flex items-center justify-center border transition-colors cursor-pointer ${
-              isLight
-                ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
-                : 'border-white/10 text-zinc-300 hover:bg-white/5'
-            }`}
-          >
-            {settings.theme === 'dark' ? (
-              <Sun className="w-4 h-4" />
-            ) : (
-              <Moon className="w-4 h-4" />
-            )}
-          </button>
-        </div>
+          </div>
+        )}
       </header>
 
       {/* Scrollable Main Viewport */}
@@ -1130,7 +1118,7 @@ function NasaqShell() {
         aria-label="Primary Navigation"
         className={`pb-safe pt-1.5 px-2 border-t shrink-0 ${
           isLight
-            ? 'bg-white/95 border-zinc-200'
+            ? 'bg-white/95 border-[#E5E7EB]'
             : 'bg-[#09090B]/95 border-white/[0.07]'
         }`}
       >
@@ -1148,7 +1136,7 @@ function NasaqShell() {
                   active
                     ? ''
                     : isLight
-                      ? 'text-zinc-500 hover:text-zinc-800'
+                      ? 'text-[#4B5563] hover:text-[#111827]'
                       : 'text-zinc-400 hover:text-zinc-200'
                 }`}
                 style={active ? { color: accentColor } : undefined}

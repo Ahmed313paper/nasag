@@ -123,7 +123,9 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={copy.modals.cancel}
-            className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer"
+            className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center cursor-pointer ${
+              isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,7 +133,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
         <div className="flex flex-col gap-3">
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-1">
+            <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
               {mode === 'slot'
                 ? copy.modals.blockNameLabel
                 : copy.modals.deadlineNameLabel}
@@ -206,7 +208,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.startHourLabel}
                   </label>
                   <input
@@ -219,7 +221,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.durationLabel}
                   </label>
                   <input
@@ -234,7 +236,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1">
+                <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                   {copy.modals.slotLocationLabel}
                 </label>
                 <input
@@ -274,7 +276,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.deadlineDateLabel}
                   </label>
                   <input
@@ -290,7 +292,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1">
+                  <label className={`block text-xs font-medium mb-1 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                     {copy.modals.deadlineTimeLabel}
                   </label>
                   <input

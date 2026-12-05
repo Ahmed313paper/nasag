@@ -72,9 +72,9 @@ export const StatsView: React.FC<StatsViewProps> = ({
     blocks.length + habits.length + sessions.length + activityHistory.length;
 
   const cardClass = isLight
-    ? 'bg-white border-zinc-200 text-zinc-900'
+    ? 'bg-white border-[#E5E7EB] text-[#111827]'
     : 'bg-[#141418] border-white/[0.07] text-zinc-100';
-  const mutedText = isLight ? 'text-zinc-500' : 'text-zinc-400';
+  const mutedText = isLight ? 'text-[#4B5563]' : 'text-zinc-400';
 
   const metrics = [
     {
@@ -100,7 +100,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
   ];
 
   const getCellFill = (intensity: HeatmapCell['intensity']): string => {
-    if (intensity === 0) return isLight ? '#E4E4E7' : 'rgba(255, 255, 255, 0.06)';
+    if (intensity === 0) return isLight ? '#E5E7EB' : 'rgba(255, 255, 255, 0.06)';
     if (intensity === 1) return `rgba(${paletteRgb}, 0.26)`;
     if (intensity === 2) return `rgba(${paletteRgb}, 0.48)`;
     if (intensity === 3) return `rgba(${paletteRgb}, 0.74)`;
@@ -189,7 +189,11 @@ export const StatsView: React.FC<StatsViewProps> = ({
                       onClick={() => setSelectedCell(cell)}
                       aria-label={`${cell.dateKey}: ${cell.focusMinutes}m`}
                       className={`w-[11px] h-[11px] sm:w-[13px] sm:h-[13px] rounded-[3px] transition-transform cursor-pointer ${
-                        isSelected ? 'ring-2 ring-white scale-110' : 'hover:scale-110'
+                        isSelected
+                          ? isLight
+                            ? 'ring-2 ring-[#111827] scale-110'
+                            : 'ring-2 ring-white scale-110'
+                          : 'hover:scale-110'
                       }`}
                       style={{ backgroundColor: getCellFill(cell.intensity) }}
                     />
@@ -203,7 +207,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
         {/* Selected Date Inspector + Legend */}
         <div
           className={`mt-2 pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-xs ${
-            isLight ? 'border-zinc-200' : 'border-white/[0.06]'
+            isLight ? 'border-[#E5E7EB]' : 'border-white/[0.06]'
           }`}
         >
           <div
@@ -264,7 +268,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   cy="56"
                   r={r}
                   fill="none"
-                  stroke={isLight ? '#E4E4E7' : 'rgba(255,255,255,0.08)'}
+                  stroke={isLight ? '#E5E7EB' : 'rgba(255,255,255,0.08)'}
                   strokeWidth="12"
                 />
                 {/* Rest / Buffer segment */}
@@ -273,7 +277,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   cy="56"
                   r={r}
                   fill="none"
-                  stroke={isLight ? '#A1A1AA' : '#3F3F46'}
+                  stroke={isLight ? '#9CA3AF' : '#3F3F46'}
                   strokeWidth="12"
                   strokeDasharray={`${restLen} ${circ}`}
                   strokeDashoffset={-(flexLen + fixedLen)}
@@ -330,7 +334,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   label: copy.stats.restBufferLabel,
                   pct: analytics.restBufferPct,
                   mins: analytics.restBufferMinutes,
-                  color: isLight ? '#71717A' : '#52525B',
+                  color: isLight ? '#6B7280' : '#52525B',
                 },
               ].map((item) => (
                 <div key={item.label}>
@@ -342,7 +346,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   </div>
                   <div
                     className={`h-2 rounded-full overflow-hidden ${
-                      isLight ? 'bg-zinc-100' : 'bg-white/[0.06]'
+                      isLight ? 'bg-[#F6F7FB]' : 'bg-white/[0.06]'
                     }`}
                   >
                     <div
@@ -384,7 +388,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 </div>
                 <div
                   className={`h-2.5 rounded-full overflow-hidden ${
-                    isLight ? 'bg-zinc-100' : 'bg-white/[0.06]'
+                    isLight ? 'bg-[#F6F7FB]' : 'bg-white/[0.06]'
                   }`}
                 >
                   <div
@@ -407,7 +411,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 </div>
                 <div
                   className={`h-2.5 rounded-full overflow-hidden ${
-                    isLight ? 'bg-zinc-100' : 'bg-white/[0.06]'
+                    isLight ? 'bg-[#F6F7FB]' : 'bg-white/[0.06]'
                   }`}
                 >
                   <div
@@ -425,7 +429,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           {/* Earned Badges */}
           <div
             className={`pt-3 border-t ${
-              isLight ? 'border-zinc-200' : 'border-white/[0.06]'
+              isLight ? 'border-[#E5E7EB]' : 'border-white/[0.06]'
             }`}
           >
             <h3 className={`text-xs font-bold mb-2 ${mutedText}`}>
@@ -437,7 +441,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   key={b.id}
                   className={`rounded-xl border px-3 py-2 flex items-start gap-2 ${
                     isLight
-                      ? 'bg-zinc-50 border-zinc-200'
+                      ? 'bg-[#F6F7FB] border-[#E5E7EB]'
                       : 'bg-[#0B0B0E] border-white/[0.06]'
                   }`}
                 >

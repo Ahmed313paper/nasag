@@ -127,9 +127,9 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const totalMinutes = blocks.reduce((acc, b) => acc + b.durationMinutes, 0);
 
   const surfaceCard = isLight
-    ? 'bg-white border-zinc-200 text-zinc-900'
+    ? 'bg-white border-[#E5E7EB] text-[#111827]'
     : 'bg-[#141418] border-white/[0.07] text-zinc-100';
-  const mutedText = isLight ? 'text-zinc-500' : 'text-zinc-400';
+  const mutedText = isLight ? 'text-[#4B5563]' : 'text-zinc-400';
 
   return (
     <div
@@ -197,7 +197,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                             ? 'bg-pink-50 border-pink-300'
                             : 'bg-pink-500/12 border-pink-500/40'
                           : isLight
-                            ? 'bg-zinc-50 border-zinc-200 hover:border-zinc-300'
+                            ? 'bg-[#F6F7FB] border-[#E5E7EB] hover:border-pink-300'
                             : 'bg-[#0B0B0E] border-white/[0.06] hover:border-white/15'
                       }`}
                     >
@@ -229,8 +229,18 @@ export const TodayView: React.FC<TodayViewProps> = ({
                         >
                           {title}
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] font-medium tabular-nums text-amber-400">
-                          <Flame className="w-3.5 h-3.5 fill-amber-400/30 text-amber-400 shrink-0" />
+                        <div
+                          className={`flex items-center gap-1 text-[11px] font-medium tabular-nums ${
+                            isLight ? 'text-amber-600' : 'text-amber-400'
+                          }`}
+                        >
+                          <Flame
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isLight
+                                ? 'fill-amber-500/20 text-amber-600'
+                                : 'fill-amber-400/30 text-amber-400'
+                            }`}
+                          />
                           <span>
                             {habit.streak} {copy.today.dayUnit}
                           </span>
@@ -252,9 +262,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
                   {completedCount}/{blocks.length}
                 </span>
               </div>
-              <span className={mutedText} aria-hidden="true">
-                ·
-              </span>
+              <span
+                className={`w-px h-4 shrink-0 ${isLight ? 'bg-[#E5E7EB]' : 'bg-white/10'}`}
+                aria-hidden="true"
+              />
               <div className="flex items-center gap-2">
                 <span className={mutedText}>{copy.today.totalHours}:</span>
                 <span className="font-bold tabular-nums text-sm">
@@ -300,7 +311,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
       >
         <div
           className={`px-3.5 sm:px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0 ${
-            isLight ? 'border-zinc-200' : 'border-white/[0.06]'
+            isLight ? 'border-[#E5E7EB]' : 'border-white/[0.06]'
           }`}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -324,7 +335,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
               }}
               className={`min-h-[36px] px-2.5 py-1.5 rounded-xl text-xs font-mono-tabular font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isLight
-                  ? 'border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+                  ? 'border-[#E5E7EB] text-[#111827] hover:bg-[#F6F7FB]'
                   : 'border-white/10 text-zinc-300 hover:bg-white/5'
               }`}
             >
@@ -358,11 +369,13 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 key={hour}
                 ref={isCurrentHour ? activeHourRowRef : undefined}
                 className={`relative flex items-stretch gap-3 min-h-[52px] border-b last:border-b-0 py-1.5 ${
-                  isLight ? 'border-zinc-100' : 'border-white/[0.04]'
+                  isLight ? 'border-[#E5E7EB]/60' : 'border-white/[0.04]'
                 }`}
               >
                 {/* Hour Column */}
-                <div className="w-[68px] sm:w-20 shrink-0 pt-1 text-[11px] sm:text-xs font-mono-tabular text-zinc-500 flex flex-col items-start whitespace-nowrap">
+                <div
+                  className={`w-[68px] sm:w-20 shrink-0 pt-1 text-[11px] sm:text-xs font-mono-tabular flex flex-col items-start whitespace-nowrap ${mutedText}`}
+                >
                   <span>{formatHourLabel(hour, settings.timeFormat, lang)}</span>
                 </div>
 
@@ -370,7 +383,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 <div className="relative w-3 shrink-0 flex justify-center">
                   <div
                     className={`w-px h-full ${
-                      isLight ? 'bg-zinc-200' : 'bg-white/[0.08]'
+                      isLight ? 'bg-[#E5E7EB]' : 'bg-white/[0.08]'
                     }`}
                   />
                   {isCurrentHour && (
@@ -431,7 +444,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                           className={`rounded-xl border p-3 transition-colors flex items-center justify-between gap-2.5 ${
                             block.completed
                               ? isLight
-                                ? 'bg-zinc-50 border-zinc-200 opacity-65'
+                                ? 'bg-[#F6F7FB] border-[#E5E7EB] opacity-70'
                                 : 'bg-[#0B0B0E] border-white/[0.05] opacity-60'
                               : active
                                 ? isLight
@@ -439,10 +452,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
                                   : 'bg-pink-500/12 border-pink-500/50'
                                 : isFixed
                                   ? isLight
-                                    ? 'bg-zinc-100 border-zinc-200'
+                                    ? 'bg-[#F6F7FB] border-[#E5E7EB]'
                                     : 'bg-[#1B1B22] border-white/[0.08]'
                                   : isLight
-                                    ? 'bg-white border-zinc-200'
+                                    ? 'bg-white border-[#E5E7EB]'
                                     : 'bg-[#0E0E13] border-white/[0.08]'
                           }`}
                         >
@@ -485,7 +498,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                                 </span>
                                 {isFixed && (
                                   <Lock
-                                    className="w-3 h-3 text-zinc-400 shrink-0"
+                                    className={`w-3 h-3 shrink-0 ${mutedText}`}
                                     aria-label={copy.today.fixedBadge}
                                   />
                                 )}
@@ -533,7 +546,11 @@ export const TodayView: React.FC<TodayViewProps> = ({
                                 {overdue && !active && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span className="font-semibold text-amber-400">
+                                    <span
+                                      className={`font-semibold ${
+                                        isLight ? 'text-amber-600' : 'text-amber-400'
+                                      }`}
+                                    >
                                       {copy.today.overdueLabel}
                                     </span>
                                   </>
@@ -577,7 +594,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                               aria-label={`Delete ${blockTitle}`}
                               className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                                 isLight
-                                  ? 'text-zinc-400 hover:text-rose-600 hover:bg-rose-50'
+                                  ? 'text-[#4B5563] hover:text-rose-600 hover:bg-rose-50'
                                   : 'text-zinc-500 hover:text-rose-400 hover:bg-white/5'
                               }`}
                             >

@@ -50,13 +50,15 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
             <h2 className="text-base font-bold">{copy.modals.downloadTitle}</h2>
-            <p className="text-xs text-zinc-400 mt-0.5">{copy.modals.downloadSubtitle}</p>
+            <p className={`text-xs mt-0.5 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>{copy.modals.downloadSubtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={copy.modals.cancel}
-            className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-white/10 cursor-pointer"
+            className={`min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center cursor-pointer ${
+              isLight ? 'hover:bg-zinc-100' : 'hover:bg-white/10'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -73,7 +75,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               <Smartphone className="w-4 h-4" style={{ color: accentColor }} />
               <h3 className="text-sm font-bold">{copy.modals.androidSection}</h3>
             </div>
-            <p className="text-xs text-zinc-400 mb-3">{copy.modals.androidDesc}</p>
+            <p className={`text-xs mb-3 ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>{copy.modals.androidDesc}</p>
             <a
               href={GITHUB_RELEASES_URL}
               target="_blank"
@@ -93,7 +95,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               <Share className="w-4 h-4" style={{ color: accentColor }} />
               <h3 className="text-sm font-bold">{copy.modals.iosSection}</h3>
             </div>
-            <div className="text-xs text-zinc-400 space-y-1.5 leading-relaxed">
+            <div className={`text-xs space-y-1.5 leading-relaxed ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
               <p>{copy.modals.iosStep1}</p>
               <p>{copy.modals.iosStep2}</p>
             </div>
@@ -121,7 +123,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 <span>{copy.modals.desktopBtn}</span>
               </button>
             ) : (
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className={`text-xs leading-relaxed ${isLight ? 'text-[#4B5563]' : 'text-zinc-400'}`}>
                 {copy.modals.desktopFallback}
               </p>
             )}

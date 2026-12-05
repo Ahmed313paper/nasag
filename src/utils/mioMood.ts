@@ -1,5 +1,20 @@
 import type { LanguageCode, MioBehavioralState, MioMood } from '../types/nasaq';
 
+export const MIO_SPRITE_SRC = '/assets/aistudio/1796421048174.jpg_a858964a.jpeg';
+
+/**
+ * Multi-Expression Sprite Architecture:
+ * Each mood slot maps cleanly to its transparent sprite asset (ready to accept
+ * dedicated per-expression PNG/JPEG art with 150ms crossfade transitions).
+ */
+export const MIO_EXPRESSIONS: Record<MioMood, string> = {
+  idle: MIO_SPRITE_SRC,
+  happy: MIO_SPRITE_SRC,
+  alert: MIO_SPRITE_SRC,
+  focus: MIO_SPRITE_SRC,
+  sleepy: MIO_SPRITE_SRC,
+};
+
 export interface MioReactionLine {
   textAr: string;
   textEn: string;

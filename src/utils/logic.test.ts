@@ -480,3 +480,25 @@ test('keyOutDarkBackgroundAndStrayIslands removes outer dark backdrop & stray do
   assert.equal(data[(20 * w + 20) * 4 + 3], 255);
 });
 
+import { MIO_EXPRESSIONS } from './mioMood';
+
+test('MIO_EXPRESSIONS maps every MioMood slot and JSON backup preserves light theme', () => {
+  const moods = ['idle', 'happy', 'focus', 'alert', 'sleepy'] as const;
+  for (const mood of moods) {
+    assert.ok(typeof MIO_EXPRESSIONS[mood] === 'string' && MIO_EXPRESSIONS[mood].length > 0);
+  }
+
+  const raw = buildBackupJson([], [], [], {
+    theme: 'light',
+    accent: 'pink',
+    language: 'ar',
+    timeFormat: '12h',
+    mioVisible: true,
+    mioTone: 'calm',
+    sleepHour: 22.5,
+  });
+  const parsed = parseBackupJson(raw);
+  assert.ok(parsed);
+  assert.equal(parsed.settings?.theme, 'light');
+  assert.equal(parsed.settings?.accent, 'pink');
+});
